@@ -1,0 +1,63 @@
+[project]
+name = "Data"
+version = "0.1.0"
+description = ""
+readme = "README.md"
+requires-python = ">=3.11.9, <3.12"
+authors = [{ name = "Pedro Tenório", email = "pstsouza13@gmail.com" }]
+
+dependencies = [
+
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.4.0",
+    "pytest>=8.0.0",
+]
+
+# Ferramentas: Ruff (Linter & Formatter)
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src"]
+fix = true
+show-fixes = true
+indent-width = 4
+exclude = [
+    ".venv", "venv", "node_modules", "__pycache__",
+    "**/migrations/*", # Não aplicar linting a ficheiros gerados pelo Django
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W", "I", "B", "C4", "UP", "SIM", "RUF"
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ruff.lint.isort]
+known-first-party = []
+
+# Ferramentas: Pyright (Type Checker)
+[tool.pyright]
+typeCheckingMode = "basic"
+pythonVersion = "3.11"
+include = ["src"]
+exclude = [
+    "**/migrations",
+    "**/.venv",
+    "**/__pycache__", "**/node_modules", "**/.*"
+]
+venv = ".venv"
+venvPath = "."
+
+# Ferramentas: Pytest
+[tool.pytest.ini_options]
+addopts = "-s --color=yes --tb=short"
+pythonpath = ["src"]
+testpaths = ["tests"]
