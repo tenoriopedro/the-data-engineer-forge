@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "data"
+name = "data-forge-core"
 version = "0.1.0"
 source = { virtual = "." }
 
