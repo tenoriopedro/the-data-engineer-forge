@@ -1,5 +1,5 @@
 [project]
-name = "Data"
+name = "data-forge-core"
 version = "0.1.0"
 description = ""
 readme = "README.md"
@@ -26,7 +26,6 @@ show-fixes = true
 indent-width = 4
 exclude = [
     ".venv", "venv", "node_modules", "__pycache__",
-    "**/migrations/*", # Não aplicar linting a ficheiros gerados pelo Django
 ]
 
 [tool.ruff.lint]
@@ -45,11 +44,10 @@ known-first-party = []
 
 # Ferramentas: Pyright (Type Checker)
 [tool.pyright]
-typeCheckingMode = "basic"
+typeCheckingMode = "strict"
 pythonVersion = "3.11"
 include = ["src"]
 exclude = [
-    "**/migrations",
     "**/.venv",
     "**/__pycache__", "**/node_modules", "**/.*"
 ]
